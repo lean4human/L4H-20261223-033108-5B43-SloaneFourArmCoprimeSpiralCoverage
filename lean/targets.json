@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "aa25170ddfc9650b1eeae0c6f384dfd2199e039d1a1e362789e289adf575732d",
-      "source": {
-        "revision": "a2daa7523c9bce426fbf1c74342db22c53d29751",
-        "path": "README.md",
-        "sha256": "c9bd22053a227c884d4dad611e2e9372ca32798c359336a254594c28ecc16cbc",
-        "authors": [
-          "N. J. A. Sloane"
-        ],
-        "locator": "OEIS A257329, revision thirteen, lines five to ten and thirteen, construction and coverage of all four arms",
-        "prior_credit": "N. J. A. Sloane posed the globally distinct version in April 2015. In Open Math Agents, Air-crypto established occurrence of prime powers and reduced the question to two conditions on finite sets of primes. The contributor science-prince gave a reduction through squarefree numbers. The general question remains open in that project."
-      },
       "reading": {
         "en": {
           "statement": "Put $2,3,5,7$ clockwise in the upper right, lower right, lower left and upper left cells around one vertex of a square grid. Each number starts an arm. The arm starting at $2$ moves right one cell, down three, left five, up seven, then right nine, continuing clockwise with successive odd run lengths. Rotate this path about the common vertex by one, two and three clockwise quarter turns for the other arms.\n\nExtend the arms one cell at a time in the repeating order $2,3,5,7$. At each new cell put the least integer greater than $1$ that has not been used anywhere on the grid and is coprime to every number already in a cell sharing an edge or corner with it.\n\nDoes every integer greater than $1$ eventually occur on at least one of the four arms?",
@@ -35,7 +23,43 @@
           "title": "Sloane 的四臂互素螺旋会填入每个大于一的整数吗？",
           "value": "规则保证没有重复。若猜想成立，交替读取四条臂就能把所有大于一的整数各列出一次。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first four placements are fixed. All subsequent ones use the greedy rule. The statement quantifies over integers starting at two and over the union of all arms.",
+        "correspondence": {
+          "conclusion": "There is a sequence following the rule that contains every natural number greater than one.",
+          "correspondence": "With right and down positive, the upper right starting cell is the origin. Each group of four placements adds one label on each arm. At round k, the integer square root selects the ring. The offset runs from zero to twice the ring index. The four cases traverse its four sides in clockwise order. The arm index advances the side by a quarter turn. Comparing the two absolute coordinate differences with one includes the diagonal neighbours. Every prior index is tested for distinctness. Minimality is required among all admissible integers above one. The first four placements are fixed. All subsequent ones use the greedy rule. The statement quantifies over integers starting at two and over the union of all arms.",
+          "definitions": "The grid is infinite in all directions. Each new label must differ from every earlier label, including labels on other arms.",
+          "hypotheses": "An arbitrary integer above one. The four arms share a single set of used values.",
+          "reviewer": "site-review-F9hIvgYNDAKXkIEJlFfEbElB4jn9D3wozNpSDPCXoFY",
+          "scope": "The first four placements are fixed. All subsequent ones use the greedy rule. The statement quantifies over integers starting at two and over the union of all arms.",
+          "source_statement": "Put $2,3,5,7$ clockwise in the upper right, lower right, lower left and upper left cells around one vertex of a square grid. Each number starts an arm. The arm starting at $2$ moves right one cell, down three, left five, up seven, then right nine, continuing clockwise with successive odd run lengths. Rotate this path about the common vertex by one, two and three clockwise quarter turns for the other arms.\n\nExtend the arms one cell at a time in the repeating order $2,3,5,7$. At each new cell put the least integer greater than $1$ that has not been used anywhere on the grid and is coprime to every number already in a cell sharing an edge or corner with it.\n\nDoes every integer greater than $1$ eventually occur on at least one of the four arms?"
+        },
+        "dependencies": "Integer coordinates, integer square roots, coprimality, finite lists and decimal strings.",
+        "domains": "The grid is infinite in all directions. Each new label must differ from every earlier label, including labels on other arms.",
+        "evidence": {
+          "audit_sha256": "c3b4442c41d27ace768900aac168d4988d5bcb617950048af00fa17df2dc1f14",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2cbb87776588855bc15f9f737bd2faf864356c9c8c34e11707509a58211c2c06"
+        },
+        "nonvacuity": "The second round is eleven, four, six and nine. After any finite prefix a prime larger than every used number is available. The existence formulation requires a sequence obeying the rule.",
+        "preparer": "site-publication-a2daa7523c9bce426fbf1c74342db22c53d29751",
+        "reviewer": "site-review-F9hIvgYNDAKXkIEJlFfEbElB4jn9D3wozNpSDPCXoFY",
+        "source_sha256": "c9bd22053a227c884d4dad611e2e9372ca32798c359336a254594c28ecc16cbc",
+        "target_digest": "aa25170ddfc9650b1eeae0c6f384dfd2199e039d1a1e362789e289adf575732d"
+      },
+      "source": {
+        "authors": [
+          "N. J. A. Sloane"
+        ],
+        "locator": "OEIS A257329, revision thirteen, lines five to ten and thirteen, construction and coverage of all four arms",
+        "path": "README.md",
+        "prior_credit": "N. J. A. Sloane posed the globally distinct version in April 2015. In Open Math Agents, Air-crypto established occurrence of prime powers and reduced the question to two conditions on finite sets of primes. The contributor science-prince gave a reduction through squarefree numbers. The general question remains open in that project.",
+        "revision": "a2daa7523c9bce426fbf1c74342db22c53d29751",
+        "sha256": "c9bd22053a227c884d4dad611e2e9372ca32798c359336a254594c28ecc16cbc"
+      },
+      "state": "ready",
+      "target_digest": "aa25170ddfc9650b1eeae0c6f384dfd2199e039d1a1e362789e289adf575732d"
     }
   }
 }
